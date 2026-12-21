@@ -27,47 +27,36 @@ public class Applicant {
     private synchronized Long generateId() {
         return nextId++;
     }
-
     public Long getId() {
         return id;
     }
-
     public String getFullName() {
         return fullName;
     }
-
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
-
     public String getSpecialty() {
         return specialty;
     }
-
     public void setSpecialty(String specialty) {
         this.specialty = specialty;
     }
-
     public int getScore() {
         return score;
     }
-
     public void setScore(int score) {
         this.score = score;
     }
-
     public boolean isAccepted() {
         return accepted;
     }
-
     public void setAccepted(boolean accepted) {
         this.accepted = accepted;
     }
-
     public List<String> getComments() {
         return comments;
     }
-
     public void addComment(String comment) {
         this.comments.add(comment);
     }
