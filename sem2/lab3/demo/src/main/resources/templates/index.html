@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Приёмная комиссия</title>
+</head>
+<body>
+<h1>Приёмная комиссия — список заявлений</h1>
+
+<ul>
+    <li th:each="applicant : ${applicants}">
+        <b th:text="${applicant.fullName}"></b> —
+        <span th:text="${applicant.specialty}"></span> |
+        Баллы ЕГЭ: <span th:text="${applicant.score}"></span> |
+        Статус: <span th:text="${applicant.accepted ? 'Зачислен' : 'На рассмотрении'}"></span>
+
+        <a th:href="@{/deleteApplicant/{id}(id=${applicant.id})}">Удалить</a>
+
+        <form th:action="@{/updateApplicant/{id}(id=${applicant.id})}" method="post" style="display:inline;">
+            <input type="hidden" name="accepted" value="true">
+            <button type="submit">Зачислить</button>
+        </form>
+
+        <div>
+            <ul th:if="${!applicant.comments.isEmpty()}">
+                <li th:each="comment : ${applicant.comments}" th:text="${comment}"></li>
+            </ul>
+            <form th:action="@{/addComment/{id}(id=${applicant.id})}" method="post">
+                <input type="text" name="comment" placeholder="Комментарий комиссии..." required>
+                <button type="submit">Добавить комментарий</button>
+            </form>
+        </div>
+        <br>
+    </li>
+</ul>
+
+<h2>Подать новое заявление</h2>
+<form th:action="@{/addApplicant}" method="post">
+    <label for="fullName">ФИО абитуриента:</label>
+    <input type="text" id="fullName" name="fullName" required><br><br>
+    <label for="specialty">Направление подготовки:</label>
+    <input type="text" id="specialty" name="specialty" required><br><br>
+    <label for="score">Сумма баллов ЕГЭ:</label>
+    <input type="number" id="score" name="score" required><br><br>
+    <button type="submit">Добавить заявление</button>
+</form>
+</body>
+</html>
