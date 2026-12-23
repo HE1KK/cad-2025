@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход — Приёмная комиссия</title>
+</head>
+<body>
+<h2>Вход в систему «Приёмная комиссия»</h2>
+
+<p th:if="${param.error}">Неверный логин или пароль.</p>
+<p th:if="${param.logout}">Вы вышли из аккаунта.</p>
+
+<form th:action="@{/login}" method="post">
+    <label for="username">Логин:</label>
+    <input type="text" id="username" name="username" required><br><br>
+
+    <label for="password">Пароль:</label>
+    <input type="password" id="password" name="password" required><br><br>
+
+    <button type="submit">Войти</button>
+</form>
+</body>
+</html>
